@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soner Göleli | Fayans Ustası</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ÜST MENÜ -->
+  <header class="navbar">
+    <nav>
+      <a href="#">Ana Sayfa</a>
+      <a href="#hakkinda">Hakkında</a>
+      <a href="#galeri">Galeri</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+  </header>
+
+  <!-- PROFİL -->
+  <section class="profile">
+    <div class="photo">
+      <img src="soner.JPEG" alt="Soner Göleli">
+    </div>
+
+    <div class="info">
+      <h1>Soner Göleli</h1>
+      <p>Fayans Ustası</p>
+      <p>1978 • Bayburt</p>
+    </div>
+  </section>
+
+  <!-- BİYOGRAFİ -->
+  <section class="bio" id="hakkinda">
+    <h2>Hakkında</h2>
+    <p>
+      1978 doğumlu olan Soner Göleli, fayans ustalığı mesleğine genç yaşlarda adım
+      atmış ve bu alanda tam 35 yıllık tecrübeye sahiptir. Mesleğe başladığı ilk
+      günden itibaren işine verdiği önem, titiz çalışma disiplini ve kaliteli
+      işçiliğiyle öne çıkmıştır.
+      <br><br>
+      Türkiye’de uzun yıllar boyunca birçok farklı projede görev alan Soner Göleli,
+      meslek hayatının bir bölümünde yaklaşık 7–8 yıl yurt dışında çalışarak
+      uluslararası tecrübe kazanmıştır. Yurt dışında edindiği teknik bilgi ve iş
+      disiplini, bugün yaptığı işlerin temelini oluşturmaktadır.
+      <br><br>
+      Günümüzde de aktif olarak mesleğini sürdüren Soner Göleli; banyo, mutfak,
+      balkon, zemin ve duvar fayans uygulamalarında sağlamlık, estetik ve müşteri
+      memnuniyetini her zaman ön planda tutmaktadır.
+    </p>
+  </section>
+
+  <!-- GALERİ -->
+  <section class="gallery" id="galeri">
+    <h2>Yapılan İşler</h2>
+    <div class="gallery-grid">
+      <img src="is1.png">
+      <img src="is2.png">
+      <img src="is3.png">
+      <img src="is4.png">
+    </div>
+  </section>
+
+ <footer id="iletisim" class="contact">
+  <h2>İletişim</h2>
+
+  <p>İşleriniz ve fiyat bilgisi için WhatsApp üzerinden iletişime geçebilirsiniz.</p>
+
+  <a 
+    href="https://wa.me/905326758669" 
+    target="_blank" 
+    class="whatsapp-btn">
+    WhatsApp'tan Yaz
+  </a>
+
+  <span class="phone">📞 0 (532) 675 86 69</span>
+
+  <p class="copyright">
+    © Soner Göleli – Fayans Ustası
+  </p>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <span class="close">&times;</span>
+  <img id="lightbox-img">
+</div>
+
+<script>
+  const images = document.querySelectorAll(".gallery-grid img");
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightbox-img");
+  const closeBtn = document.querySelector(".close");
+
+  images.forEach(img => {
+    img.addEventListener("click", () => {
+      lightbox.style.display = "flex";
+      lightboxImg.src = img.src;
+    });
+  });
+
+  closeBtn.addEventListener("click", () => {
+    lightbox.style.display = "none";
+  });
+
+  lightbox.addEventListener("click", (e) => {
+    if (e.target !== lightboxImg) {
+      lightbox.style.display = "none";
+    }
+  });
+</script>
+
+</body>
+</html>

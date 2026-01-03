@@ -1,0 +1,282 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: #f8fafc;
+}
+
+/* NAVBAR */
+.navbar {
+  background: rgba(0,0,0,0.6);
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+}
+
+.navbar nav a {
+  color: #fff;
+  margin: 0 20px;
+  text-decoration: none;
+  font-size: 17px;
+  position: relative;
+}
+
+.navbar nav a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  background: #38bdf8;
+  bottom: -6px;
+  left: 0;
+  transition: 0.3s;
+}
+
+.navbar nav a:hover::after {
+  width: 100%;
+}
+
+/* PROFİL */
+.profile {
+  display: flex;
+  gap: 35px;
+  padding: 70px;
+  align-items: center;
+}
+
+.photo img {
+  width: 190px;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 3px solid #38bdf8;
+}
+
+.info h1 {
+  font-size: 36px;
+  margin-bottom: 8px;
+}
+
+.info p {
+  font-size: 18px;
+  opacity: 0.9;
+}
+
+/* BİYOGRAFİ */
+.bio {
+  padding: 70px;
+  max-width: 900px;
+}
+
+.bio h2 {
+  font-size: 32px;
+  margin-bottom: 25px;
+}
+
+.bio p {
+  font-size: 19px;
+  line-height: 1.9;
+  opacity: 0.95;
+}
+
+/* GALERİ */
+.gallery {
+  padding: 70px;
+}
+
+.gallery h2 {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 40px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.gallery-grid img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 16px;
+  transition: 0.4s;
+}
+
+.gallery-grid img:hover {
+  transform: scale(1.08);
+  box-shadow: 0 15px 40px rgba(56,189,248,0.6);
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 30px;
+  background: rgba(0,0,0,0.6);
+  margin-top: 50px;
+}
+
+/* İLETİŞİM */
+.contact {
+  text-align: center;
+  padding: 70px 20px;
+  background: rgba(0,0,0,0.6);
+}
+
+.contact h2 {
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+.contact p {
+  font-size: 18px;
+  margin-bottom: 25px;
+  opacity: 0.9;
+}
+
+/* WHATSAPP BUTONU */
+.whatsapp-btn {
+  display: inline-block;
+  background: #25D366;
+  color: #fff;
+  padding: 15px 30px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: bold;
+  transition: 0.3s;
+  box-shadow: 0 10px 30px rgba(37,211,102,0.4);
+}
+
+.whatsapp-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 15px 40px rgba(37,211,102,0.7);
+}
+
+.phone {
+  display: block;
+  margin-top: 20px;
+  font-size: 18px;
+  opacity: 0.85;
+}
+
+footer .copyright {
+  margin-top: 40px;
+  font-size: 14px;
+  opacity: 0.6;
+}
+/* MOBİL UYUMLULUK */
+@media (max-width: 768px) {
+
+  /* Navbar */
+  .navbar nav a {
+    margin: 0 10px;
+    font-size: 15px;
+  }
+
+  /* Profil alanı */
+  .profile {
+    flex-direction: column;
+    text-align: center;
+    padding: 40px 20px;
+  }
+
+  .photo img {
+    width: 160px;
+    height: 200px;
+  }
+
+  .info h1 {
+    font-size: 30px;
+  }
+
+  .info p {
+    font-size: 17px;
+  }
+
+  /* Biyografi */
+  .bio {
+    padding: 40px 25px;
+  }
+
+  .bio h2 {
+    font-size: 26px;
+  }
+
+  .bio p {
+    font-size: 18px;
+    line-height: 1.8;
+  }
+
+  /* Galeri */
+  .gallery {
+    padding: 40px 25px;
+  }
+
+  .gallery h2 {
+    font-size: 26px;
+  }
+
+  .gallery-grid img {
+    height: 200px;
+  }
+
+  /* İletişim */
+  .contact {
+    padding: 50px 20px;
+  }
+
+  .whatsapp-btn {
+    font-size: 17px;
+    padding: 14px 26px;
+  }
+
+}
+
+/* LIGHTBOX */
+.lightbox {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  background: rgba(0,0,0,0.9);
+  justify-content: center;
+  align-items: center;
+}
+
+.lightbox img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 15px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+  animation: zoomIn 0.3s ease;
+}
+
+.lightbox .close {
+  position: absolute;
+  top: 25px;
+  right: 35px;
+  font-size: 40px;
+  color: #fff;
+  cursor: pointer;
+}
+
+@keyframes zoomIn {
+  from {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
